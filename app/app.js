@@ -24,7 +24,16 @@ async function loadProducts() {
       const category = document.createElement('p'); category.className = 'category'; category.textContent = item.category || 'Producto';
       const title = document.createElement('h3'); title.textContent = item.title || 'Producto';
       const price = document.createElement('p'); price.className = 'price'; price.textContent = typeof item.price === 'number' ? money.format(item.price) : 'Precio no disponible';
-      info.append(category, title, price); card.append(imageBox, info); products.append(card);
+      // Add the "Añadir al carrito" button
+      const buttom = document.createElement('button');
+      buttom.textContent = 'ver producto';
+      buttom.addEventListener('click', () => {
+        window.openModal(item.id);
+      });
+      info.append(category, title, price, buttom);
+      card.append(imageBox, info);
+      products.append(card);
+
     }
     status.textContent = items.length ? '' : 'No hay productos disponibles.';
     count.textContent = `${items.length} productos`;

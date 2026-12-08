@@ -5,6 +5,7 @@ const path = require('node:path');
 const files = {
   '/': ['index.html', 'text/html; charset=utf-8'],
   '/app.js': ['app.js', 'text/javascript; charset=utf-8'],
+  '/modal.js': ['modal.js', 'text/javascript; charset=utf-8'],
   '/style.css': ['style.css', 'text/css; charset=utf-8'],
 };
 
@@ -23,10 +24,29 @@ http.createServer(async (req, res) => {
       return res.end(JSON.stringify({ error: 'No se pudieron cargar los productos.' }));
     }
   }
+  const productMatch = route.match(/^\/api\/productos\/([1-9][0-9]*)$/);
+  if (productMatch) {
+    try {
+      const response = await fetch(`https://fakestoreapi.com/products/${productMatch[1]}`, {
+        signal: AbortSignal.timeout(10000),
+        redirect: 'error'
+      });
+      if (!response.ok) throw new Error('Producto no encontrado');
+
+      const product = await response.json();
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(JSON.stringify(product));
+      return;
+    } catch {
+      res.writeHead(404, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(JSON.stringify({ error: 'Producto no encontrado.' }));
+      return;
+    }
+  }
   const file = files[route];
   if (!file) { res.writeHead(404); return res.end('No encontrado'); }
   try {
-    const contents = await fs.readFile(path.join(__dirname, 'public', file[0]));
+    const contents = await fs.readFile(path.join(__dirname, 'app', file[0]));
     res.writeHead(200, { 'Content-Type': file[1] });
     res.end(contents);
   } catch { res.writeHead(500); res.end('Error al cargar la página'); }
