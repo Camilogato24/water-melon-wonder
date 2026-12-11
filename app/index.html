@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi tienda | Productos</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+  <script src="/modal.js" defer></script>
+</head>
+<body>
+  <header><div class="header"><a class="brand" href="/">✳ Mi tienda</a><span>Un pequeño universo de hallazgos</span></div></header>
+  <main>
+    <section class="intro"><p class="eyebrow">BIENVENIDO A MI TIENDA</p><h1>Encuentra algo <em>especial.</em></h1><p>Explora nuestro catálogo de productos de prueba y descubre tus favoritos.</p></section>
+    <section aria-labelledby="catalog-title"><div class="section-heading"><div><p class="eyebrow">PARA DESCUBRIR</p><h2 id="catalog-title">Todos los productos</h2></div><span id="count"></span></div>
+      <p id="status" role="status">Cargando productos…</p><div id="products" class="grid"></div>
+      <button id="retry" hidden>Intentar de nuevo</button>
+    </section>
+  </main>
+  <div class="modal" id="modal" hidden>
+     <h2 id="modal-title"></h2>
+     <p id="modal-price"></p>
+    <button class="add-to-cart" id="add-to-cart">Añadir al carrito</button>
+    <button class="close" id="close">Cerrar</button>
+  </div>
+  <footer>Mi tienda · Un proyecto para aprender</footer>
+</body>
+</html>
