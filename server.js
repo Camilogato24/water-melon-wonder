@@ -7,6 +7,7 @@ const files = {
   '/app.js': ['app.js', 'text/javascript; charset=utf-8'],
   '/modal.js': ['modal.js', 'text/javascript; charset=utf-8'],
   '/style.css': ['style.css', 'text/css; charset=utf-8'],
+  '/reset.css': ['reset.css', 'text/css; charset=utf-8'],
 };
 
 http.createServer(async (req, res) => {

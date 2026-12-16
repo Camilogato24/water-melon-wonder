@@ -1,3 +1,4 @@
+@import url("/reset.css");
 @import url('https://fonts.googleapis.com/css2?family=Zeyada&display=swap');
 
 * {
@@ -184,20 +185,26 @@ footer {
     font-size: 12px;
     color: #888;
 }
-.modal {
+.modal-backdrop {
     position: fixed;
     z-index: 1000;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    width: min(420px, calc(100% - 32px));
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(4px);
+}
+.modal-backdrop[hidden] {
+    display: none;
+}
+.modal {
+    position: relative;
+    width: min(420px, 100%);
     padding: 24px;
     border-radius: 12px;
     background: white;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
-}
-.modal[hidden] {
-    display: none;
 }
 .modal .close,
 .modal .add-to-cart {
